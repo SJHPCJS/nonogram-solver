@@ -765,6 +765,11 @@ export function optimizeRowPlacement(n, blocks, fillCost, emptyCost) {
       for (let t = i - len; t < i; t++) placement[t] = FILLED;
       i -= len;
       j--;
+      // The block was placed via the E-state, which requires the cell just
+      // before it to be the mandatory separator: consume it as empty.
+      // Without this, two blocks could be placed adjacently and merge
+      // into one longer run (e.g. [1,1] reconstructed as ##. instead of #.#).
+      if (i > 0) i--;
     } else {
       i--;
     }
